@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include("partials/head") %>
+<body>
+  <%- include("partials/navbar") %>
+
+  <div class="detail-head">
+    <div class="container">
+      <div class="breadcrumb"><a href="/">Catalog</a> / <%= course.category %></div>
+      <span class="badge level-<%= course.level %>"><%= course.level %></span>
+      <h1><%= course.courseName %></h1>
+      <% if (avgRating) { %>
+        <div class="stars"><%= "★".repeat(Math.round(avgRating)) %><%= "☆".repeat(5 - Math.round(avgRating)) %>
+          <span class="stars-count"><%= avgRating %> (<%= ratingCount %> review<%= ratingCount === 1 ? '' : 's' %>)</span>
+        </div>
+      <% } %>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="detail-grid">
+      <div>
+        <% if (course.thumbnail) { %>
+          <img class="detail-thumb" src="<%= course.thumbnail %>" alt="<%= course.courseName %>" />
+        <% } %>
+
+        <h2>About this course</h2>
+        <p class="detail-desc"><%= course.description %></p>
+
+        <div id="curriculum" style="margin-top:36px;">
+          <h2>Curriculum</h2>
+          <% if (!lessons.length) { %>
+            <div class="empty">No lessons published yet.</div>
+          <% } else { %>
+            <div class="curriculum-list">
+              <% lessons.forEach(function(lesson, i) { %>
+                <div class="curriculum-row <%= completedSet.has(String(lesson._id)) ? 'done' : '' %>">
+                  <% if (enrollment) { %>
+                    <form action="/courses/<%= course._id %>/lessons/<%= lesson._id %>/toggle" method="POST">
+                      <input type="checkbox" <%= completedSet.has(String(lesson._id)) ? 'checked' : '' %> onchange="this.form.submit()" />
+                    </form>
+                  <% } else { %>
+                    <input type="checkbox" disabled />
+                  <% } %>
+                  <span class="lesson-title"><%= i + 1 %>. <%= lesson.title %></span>
+                  <% if (lesson.isPreview) { %><span class="preview-tag">Preview</span><% } %>
+                  <% if (lesson.duration) { %><span class="lesson-dur"><%= lesson.duration %>m</span><% } %>
+                </div>
+              <% }) %>
+            </div>
+          <% } %>
+        </div>
+
+        <div id="reviews" style="margin-top:36px;">
+          <h2>Reviews</h2>
+
+          <% if (enrollment && user.role !== 'VIEWER') { %>
+            <form class="review-form" action="/courses/<%= course._id %>/reviews" method="POST" style="margin-bottom:22px; max-width:480px;">
+              <div class="field">
+                <label for="rating">Your rating</label>
+                <select id="rating" name="rating">
+                  <% [5,4,3,2,1].forEach(function(n) { %>
+                    <option value="<%= n %>" <%= myReview && myReview.rating === n ? 'selected' : '' %>><%= n %> star<%= n === 1 ? '' : 's' %></option>
+                  <% }) %>
+                </select>
+              </div>
+              <div class="field">
+                <label for="comment">Comment (optional)</label>
+                <textarea id="comment" name="comment" maxlength="800"><%= myReview ? myReview.comment : '' %></textarea>
+              </div>
+              <button class="btn btn-gold" type="submit"><%= myReview ? "Update review" : "Post review" %></button>
+            </form>
+          <% } %>
+
+          <% if (!reviews.length) { %>
+            <div class="empty">No reviews yet.</div>
+          <% } else { %>
+            <% reviews.forEach(function(r) { %>
+              <div class="review-card">
+                <span class="who"><%= r.user.firstName %> <%= r.user.lastName %></span>
+                <span class="stars"><%= "★".repeat(r.rating) %><%= "☆".repeat(5 - r.rating) %></span>
+                <% if (r.comment) { %><p class="comment"><%= r.comment %></p><% } %>
+              </div>
+            <% }) %>
+          <% } %>
+        </div>
+      </div>
+
+      <aside class="side-card">
+        <span class="price">$<%= course.price %></span>
+
+        <ul class="side-list">
+          <li><span>Level</span><span><%= course.level %></span></li>
+          <li><span>Duration</span><span><%= course.duration %>h</span></li>
+          <li><span>Lessons</span><span><%= lessons.length || course.lessonsNumber %></span></li>
+          <li><span>Category</span><span><%= course.category %></span></li>
+        </ul>
+
+        <% if (!user) { %>
+          <a class="btn btn-primary btn-block" href="/login?next=<%= encodeURIComponent('/courses/' + course._id) %>">Log in to enroll</a>
+          <p class="hint" style="margin-top:12px;">New here? <a href="/register" style="color:var(--gold-deep); font-weight:600;">Create an account</a>.</p>
+        <% } else if (user.role === 'VIEWER') { %>
+          <button class="btn btn-block" disabled>Viewing only</button>
+          <p class="hint" style="margin-top:12px;">Your account is browse-only. Ask an admin to switch you to a student account to enroll.</p>
+        <% } else if (enrollment) { %>
+          <button class="btn btn-block" disabled>Already enrolled</button>
+          <a class="btn btn-ghost btn-block" style="margin-top:10px;" href="/dashboard">Go to my learning</a>
+        <% } else { %>
+          <form action="/courses/<%= course._id %>/enroll" method="POST">
+            <button class="btn btn-gold btn-block" type="submit">Enroll in this course</button>
+          </form>
+        <% } %>
+      </aside>
+    </div>
+  </div>
+
+  <%- include("partials/footer") %>
+</body>
+</html>

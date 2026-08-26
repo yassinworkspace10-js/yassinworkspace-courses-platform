@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include("../partials/head") %>
+<body>
+  <%- include("../partials/navbar") %>
+
+  <div class="admin-shell">
+    <%- include("../partials/admin-nav", { active: "users" }) %>
+
+    <main class="admin-main">
+      <div class="eyebrow">Users</div>
+      <h1>All users</h1>
+
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Enrolled courses</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% users.forEach(function(u) { %>
+            <tr>
+              <td><%= u.firstName %> <%= u.lastName %></td>
+              <td><%= u.email %></td>
+              <td><span class="badge"><%= u.role %></span></td>
+              <td><%= u.enrolledCourses ? u.enrolledCourses.length : 0 %></td>
+              <td class="actions">
+                <% if (String(u._id) !== String(user._id) && u.role !== 'ADMIN') { %>
+                  <form action="/admin/users/<%= u._id %>/role" method="POST" style="display:flex; gap:6px; align-items:center;">
+                    <select name="role" class="role-select">
+                      <option value="USER" <%= u.role === 'USER' ? 'selected' : '' %>>USER</option>
+                      <option value="VIEWER" <%= u.role === 'VIEWER' ? 'selected' : '' %>>VIEWER</option>
+                      <option value="INSTRUCTOR" <%= u.role === 'INSTRUCTOR' ? 'selected' : '' %>>INSTRUCTOR</option>
+                    </select>
+                    <button class="btn btn-ghost btn-sm" type="submit">Set</button>
+                  </form>
+                  <form action="/admin/users/<%= u._id %>/delete" method="POST" onsubmit="return confirm('Delete this user?');">
+                    <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+                  </form>
+                <% } else { %>
+                  <span class="hint" style="margin:0;">(you)</span>
+                <% } %>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+      <p class="hint" style="margin-top:14px;">
+        Promoting to ADMIN isn't available here on purpose — run
+        <code>node scripts/createAdmin.js</code> to create or promote an admin.
+      </p>
+    </main>
+  </div>
+
+  <%- include("../partials/footer") %>
+</body>
+</html>

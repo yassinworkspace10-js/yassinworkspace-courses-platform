@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include("../partials/head") %>
+<body>
+  <%- include("../partials/navbar") %>
+
+  <div class="admin-shell">
+    <%- include("../partials/admin-nav", { active: "overview" }) %>
+
+    <main class="admin-main">
+      <div class="eyebrow">Overview</div>
+      <h1>Admin dashboard</h1>
+      <p style="color:var(--muted)">A quick read of what's in the catalog right now.</p>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <span class="num"><%= courseCount %></span>
+          <span class="label">Courses</span>
+        </div>
+        <div class="stat-card">
+          <span class="num"><%= userCount %></span>
+          <span class="label">Users</span>
+        </div>
+        <div class="stat-card">
+          <span class="num"><%= enrollmentCount %></span>
+          <span class="label">Enrollments</span>
+        </div>
+      </div>
+
+      <a class="btn btn-gold" href="/admin/courses/new">Add a new course</a>
+    </main>
+  </div>
+
+  <%- include("../partials/footer") %>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include("partials/head") %>
+<body>
+  <%- include("partials/navbar") %>
+
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="eyebrow">Welcome back</div>
+      <h1>Log in</h1>
+      <p class="sub">Enter your credentials to continue.</p>
+
+      <% if (error) { %>
+        <div class="alert alert-error"><%= error %></div>
+      <% } %>
+
+      <form action="/login" method="POST">
+        <input type="hidden" name="next" value="<%= next || '' %>" />
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required autofocus />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" required />
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Log in</button>
+      </form>
+
+      <p class="auth-foot">New here? <a href="/register">Create an account</a></p>
+    </div>
+  </div>
+
+  <%- include("partials/footer") %>
+</body>
+</html>

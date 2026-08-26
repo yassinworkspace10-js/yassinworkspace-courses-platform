@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include("../partials/head") %>
+<body>
+  <%- include("../partials/navbar") %>
+
+  <div class="admin-shell">
+    <%- include("../partials/admin-nav", { active: "courses" }) %>
+
+    <main class="admin-main">
+      <div class="eyebrow">Courses</div>
+      <h1><%= title %></h1>
+
+      <% if (error) { %>
+        <div class="alert alert-error" style="max-width:640px;"><%= error %></div>
+      <% } %>
+
+      <form action="<%= formAction %>" method="POST" enctype="multipart/form-data" style="max-width:640px;">
+        <% if (course.thumbnail) { %>
+          <div class="field">
+            <label>Current thumbnail</label>
+            <img src="<%= course.thumbnail %>" alt="" style="max-width:220px; border-radius:3px; border:1px solid var(--line); display:block;" />
+          </div>
+        <% } %>
+        <div class="field">
+          <label for="thumbnail">Thumbnail image (optional)</label>
+          <input id="thumbnail" name="thumbnail" type="file" accept="image/*" />
+        </div>
+
+        <div class="field">
+          <label for="courseName">Course name</label>
+          <input id="courseName" name="courseName" type="text" minlength="4" maxlength="100" value="<%= course.courseName || '' %>" required />
+        </div>
+
+        <div class="field">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" minlength="20" maxlength="1000" required><%= course.description || '' %></textarea>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="category">Category</label>
+            <input id="category" name="category" type="text" value="<%= course.category || '' %>" required />
+          </div>
+          <div class="field">
+            <label for="level">Level</label>
+            <select id="level" name="level">
+              <% Object.values(levels).forEach(function(l) { %>
+                <option value="<%= l %>" <%= course.level === l ? 'selected' : '' %>><%= l %></option>
+              <% }) %>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="price">Price ($)</label>
+            <input id="price" name="price" type="number" min="0" step="0.01" value="<%= course.price != null ? course.price : '' %>" required />
+          </div>
+          <div class="field">
+            <label for="duration">Duration (hours)</label>
+            <input id="duration" name="duration" type="number" min="1" value="<%= course.duration || '' %>" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="lessonsNumber">Number of lessons</label>
+          <input id="lessonsNumber" name="lessonsNumber" type="number" min="0" value="<%= course.lessonsNumber || 0 %>" />
+        </div>
+
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-gold" type="submit">Save course</button>
+          <a class="btn btn-ghost" href="/admin/courses">Cancel</a>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <%- include("../partials/footer") %>
+</body>
+</html>

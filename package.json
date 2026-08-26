@@ -1,0 +1,48 @@
+{
+  "name": "yassinworkspace",
+  "version": "1.0.0",
+  "description": "A full-stack online course platform (LMS) built with Node.js, Express, MongoDB, and server-rendered EJS. Role-based auth (Admin, Instructor, Student, Viewer), a JWT-secured REST API, course curriculum with progress tracking, ratings & reviews, and thumbnail uploads.",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "seed:admin": "node scripts/createAdmin.js"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "mongodb",
+    "mongoose",
+    "ejs",
+    "jwt",
+    "rest-api",
+    "lms",
+    "course-platform",
+    "role-based-access-control"
+  ],
+  "author": "Yassin Hassan",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/<your-github-username>/yassinworkspace.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "ejs": "^3.1.10",
+    "express": "^5.2.1",
+    "express-validator": "^7.3.2",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.7.1",
+    "multer": "^2.2.0",
+    "validator": "^13.15.35"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

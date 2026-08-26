@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include("partials/head") %>
+<body>
+  <%- include("partials/navbar") %>
+
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="eyebrow">New reader</div>
+      <h1>Create your account</h1>
+      <p class="sub">Register to enroll in courses and track your progress.</p>
+
+      <% if (error) { %>
+        <div class="alert alert-error"><%= error %></div>
+      <% } %>
+
+      <form action="/register" method="POST">
+        <div class="field-row">
+          <div class="field">
+            <label for="firstName">First name</label>
+            <input id="firstName" name="firstName" type="text" minlength="3" maxlength="12" value="<%= form.firstName || '' %>" required />
+          </div>
+          <div class="field">
+            <label for="lastName">Last name</label>
+            <input id="lastName" name="lastName" type="text" minlength="4" maxlength="12" value="<%= form.lastName || '' %>" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" value="<%= form.email || '' %>" required />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" minlength="4" required />
+        </div>
+        <div class="field">
+          <label for="confirmPassword">Confirm password</label>
+          <input id="confirmPassword" name="confirmPassword" type="password" minlength="4" required />
+        </div>
+
+        <div class="field">
+          <label>Account type</label>
+          <div class="role-picker">
+            <label class="role-option">
+              <input type="radio" name="role" value="USER" <%= (form.role || 'USER') === 'USER' ? 'checked' : '' %> />
+              <span><strong>Student</strong> — enroll in courses &amp; track progress</span>
+            </label>
+            <label class="role-option">
+              <input type="radio" name="role" value="INSTRUCTOR" <%= form.role === 'INSTRUCTOR' ? 'checked' : '' %> />
+              <span><strong>Instructor</strong> — create and manage your own courses</span>
+            </label>
+            <label class="role-option">
+              <input type="radio" name="role" value="VIEWER" <%= form.role === 'VIEWER' ? 'checked' : '' %> />
+              <span><strong>Viewer</strong> — just browse the catalog, no enrolling</span>
+            </label>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-block" type="submit">Create account</button>
+      </form>
+
+      <p class="auth-foot">Already have an account? <a href="/login">Log in</a></p>
+    </div>
+  </div>
+
+  <%- include("partials/footer") %>
+</body>
+</html>

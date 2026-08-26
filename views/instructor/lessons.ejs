@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include("../partials/head") %>
+<body>
+  <%- include("../partials/navbar") %>
+
+  <div class="admin-shell">
+    <%- include("../partials/instructor-nav") %>
+
+    <main class="admin-main">
+      <div class="eyebrow">Curriculum</div>
+      <h1>Lessons — <%= course.courseName %></h1>
+      <p style="color:var(--muted); margin-bottom:24px;">
+        <a href="/instructor">&larr; Back to my courses</a>
+      </p>
+
+      <% if (!lessons.length) { %>
+        <div class="empty" style="margin-bottom:24px;">No lessons yet — add the first one below.</div>
+      <% } else { %>
+        <table class="data" style="margin-bottom:28px; max-width:640px;">
+          <thead>
+            <tr><th>#</th><th>Title</th><th>Minutes</th><th>Preview</th><th></th></tr>
+          </thead>
+          <tbody>
+            <% lessons.forEach(function(lesson, i) { %>
+              <tr>
+                <td><%= i + 1 %></td>
+                <td><%= lesson.title %></td>
+                <td><%= lesson.duration %></td>
+                <td><%= lesson.isPreview ? "Yes" : "—" %></td>
+                <td>
+                  <form action="<%= basePath %>/lessons/<%= lesson._id %>/delete" method="POST" onsubmit="return confirm('Delete this lesson?');">
+                    <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+
+      <h2 style="font-size:1.1rem;">Add a lesson</h2>
+      <form action="<%= basePath %>/lessons" method="POST" style="max-width:480px;">
+        <div class="field">
+          <label for="title">Title</label>
+          <input id="title" name="title" type="text" minlength="2" maxlength="120" required />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="duration">Duration (minutes)</label>
+            <input id="duration" name="duration" type="number" min="0" value="0" />
+          </div>
+          <div class="field" style="display:flex; align-items:flex-end;">
+            <label style="display:flex; align-items:center; gap:8px; font-family:var(--font-body); text-transform:none; letter-spacing:0; font-size:0.9rem; color:var(--text);">
+              <input type="checkbox" name="isPreview" style="width:auto;" /> Free preview
+            </label>
+          </div>
+        </div>
+        <button class="btn btn-gold" type="submit">Add lesson</button>
+      </form>
+    </main>
+  </div>
+
+  <%- include("../partials/footer") %>
+</body>
+</html>

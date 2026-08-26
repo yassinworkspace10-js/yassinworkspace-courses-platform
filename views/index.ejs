@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include("partials/head") %>
+<body>
+  <%- include("partials/navbar") %>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-eyebrow">Vol. I — The Course Catalog</div>
+      <h1>Learn something worth putting on the shelf.</h1>
+      <p class="lede">Browse the full catalog, pick a course, and track your progress from a proper dashboard. No fluff — just a clean list of what's on offer.</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="num"><%= courses.length %></span>
+          <span class="label">Courses listed</span>
+        </div>
+        <div class="hero-stat">
+          <span class="num"><%= categories.length %></span>
+          <span class="label">Categories</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="drawer">
+    <div class="drawer-inner">
+      <form action="/" method="GET" class="search-bar">
+        <input type="text" name="q" value="<%= q %>" placeholder="Search courses…" />
+        <% if (activeCategory) { %><input type="hidden" name="category" value="<%= activeCategory %>" /><% } %>
+        <% if (activeLevel) { %><input type="hidden" name="level" value="<%= activeLevel %>" /><% } %>
+        <select name="sort" onchange="this.form.submit()">
+          <option value="" <%= sort === '' ? 'selected' : '' %>>Newest</option>
+          <option value="price_asc" <%= sort === 'price_asc' ? 'selected' : '' %>>Price: low to high</option>
+          <option value="price_desc" <%= sort === 'price_desc' ? 'selected' : '' %>>Price: high to low</option>
+          <option value="rating" <%= sort === 'rating' ? 'selected' : '' %>>Top rated</option>
+        </select>
+        <button class="btn btn-ghost btn-sm" type="submit">Search</button>
+      </form>
+    </div>
+    <% if (categories.length) { %>
+    <div class="drawer-inner" style="padding-top:0;">
+      <span class="drawer-label">Filter</span>
+      <a class="chip <%= !activeCategory ? 'active' : '' %>" href="/?<%= sort ? 'sort=' + sort + '&' : '' %><%= q ? 'q=' + encodeURIComponent(q) : '' %>">All categories</a>
+      <% categories.forEach(function(cat) { %>
+        <a class="chip <%= activeCategory === cat ? 'active' : '' %>" href="/?category=<%= encodeURIComponent(cat) %><%= sort ? '&sort=' + sort : '' %>"><%= cat %></a>
+      <% }) %>
+    </div>
+    <% } %>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Catalog</h2>
+        <span class="count-tag"><%= courses.length %> result<%= courses.length === 1 ? '' : 's' %></span>
+      </div>
+
+      <% if (!courses.length) { %>
+        <div class="empty">No courses match this filter yet.</div>
+      <% } else { %>
+        <div class="grid">
+          <% courses.forEach(function(course, i) { %>
+            <a class="card" href="/courses/<%= course._id %>" style="color:inherit;">
+              <% if (course.thumbnail) { %>
+                <img class="card-thumb" src="<%= course.thumbnail %>" alt="<%= course.courseName %>" />
+              <% } %>
+              <div class="card-body">
+                <span class="card-num">No. <%= String(i + 1).padStart(3, "0") %></span>
+                <span class="cat"><%= course.category %></span>
+                <h3><%= course.courseName %></h3>
+                <p class="desc"><%= course.description.length > 110 ? course.description.slice(0, 110) + "…" : course.description %></p>
+                <div class="card-meta">
+                  <span class="badge level-<%= course.level %>"><%= course.level %></span>
+                  <span class="badge"><%= course.duration %>h</span>
+                  <span class="badge"><%= course.lessonsNumber %> lessons</span>
+                </div>
+                <% if (course.avgRating) { %>
+                  <div class="stars" title="<%= course.avgRating %> out of 5">
+                    <%= "★".repeat(Math.round(course.avgRating)) %><%= "☆".repeat(5 - Math.round(course.avgRating)) %>
+                    <span class="stars-count">(<%= course.ratingCount %>)</span>
+                  </div>
+                <% } %>
+                <div class="card-foot">
+                  <span class="price">$<%= course.price %></span>
+                  <span class="btn btn-ghost btn-sm">View</span>
+                </div>
+              </div>
+            </a>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+  </section>
+
+  <%- include("partials/footer") %>
+</body>
+</html>

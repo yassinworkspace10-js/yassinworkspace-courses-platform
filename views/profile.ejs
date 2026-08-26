@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include("partials/head") %>
+<body>
+  <%- include("partials/navbar") %>
+
+  <div class="auth-wrap" style="align-items:flex-start; padding-top:56px;">
+    <div style="width:100%; max-width:480px; display:flex; flex-direction:column; gap:24px;">
+
+      <div class="auth-card">
+        <div class="eyebrow">Account</div>
+        <h1>My profile</h1>
+        <p class="sub"><%= user.email %> &middot; <%= user.role.toLowerCase() %></p>
+
+        <% if (success) { %><div class="alert alert-success">Saved.</div><% } %>
+        <% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+
+        <form action="/profile" method="POST">
+          <div class="field-row">
+            <div class="field">
+              <label for="firstName">First name</label>
+              <input id="firstName" name="firstName" type="text" minlength="3" maxlength="12" value="<%= user.firstName %>" required />
+            </div>
+            <div class="field">
+              <label for="lastName">Last name</label>
+              <input id="lastName" name="lastName" type="text" minlength="4" maxlength="12" value="<%= user.lastName %>" required />
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Save changes</button>
+        </form>
+      </div>
+
+      <div class="auth-card">
+        <div class="eyebrow">Security</div>
+        <h1 style="font-size:1.3rem;">Change password</h1>
+
+        <% if (passwordError) { %><div class="alert alert-error"><%= passwordError %></div><% } %>
+
+        <form action="/profile/password" method="POST">
+          <div class="field">
+            <label for="currentPassword">Current password</label>
+            <input id="currentPassword" name="currentPassword" type="password" required />
+          </div>
+          <div class="field">
+            <label for="newPassword">New password</label>
+            <input id="newPassword" name="newPassword" type="password" minlength="4" required />
+          </div>
+          <div class="field">
+            <label for="confirmNewPassword">Confirm new password</label>
+            <input id="confirmNewPassword" name="confirmNewPassword" type="password" minlength="4" required />
+          </div>
+          <button class="btn btn-ghost btn-block" type="submit">Update password</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <%- include("partials/footer") %>
+</body>
+</html>

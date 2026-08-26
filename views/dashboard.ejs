@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include("partials/head") %>
+<body>
+  <%- include("partials/navbar") %>
+
+  <div class="page-head">
+    <div class="container">
+      <div class="eyebrow">My learning</div>
+      <h1>Welcome back, <%= user.firstName %>.</h1>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <% if (isViewer) { %>
+        <div class="empty">
+          You're on a browsing-only account, so there's nothing to track here yet.
+          <a href="/" style="color:var(--gold-deep); font-weight:600;">Browse the catalog</a> —
+          an admin can switch your account to Student if you'd like to enroll.
+        </div>
+      <% } else if (!enrollments.length) { %>
+        <div class="empty">
+          You haven't enrolled in anything yet. <a href="/" style="color:var(--gold-deep); font-weight:600;">Browse the catalog</a>.
+        </div>
+      <% } else { %>
+        <div class="enroll-list">
+          <% enrollments.forEach(function(e) { %>
+            <div class="enroll-row">
+              <div class="info">
+                <h3><a href="/courses/<%= e.course._id %>"><%= e.course.courseName %></a></h3>
+                <span class="badge level-<%= e.course.level %>"><%= e.course.level %></span>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: <%= e.progress %>%;"></div>
+                </div>
+                <span class="progress-pct"><%= e.progress %>% complete &middot; <%= e.completedLessons %>/<%= e.course.lessonsNumber %> lessons</span>
+              </div>
+              <a class="btn btn-ghost btn-sm" href="/courses/<%= e.course._id %>">View</a>
+            </div>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+  </div>
+
+  <%- include("partials/footer") %>
+</body>
+</html>

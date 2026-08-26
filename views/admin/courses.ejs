@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include("../partials/head") %>
+<body>
+  <%- include("../partials/navbar") %>
+
+  <div class="admin-shell">
+    <%- include("../partials/admin-nav", { active: "courses" }) %>
+
+    <main class="admin-main">
+      <div class="toolbar">
+        <div>
+          <div class="eyebrow">Courses</div>
+          <h1>Manage courses</h1>
+        </div>
+        <a class="btn btn-gold" href="/admin/courses/new">Add course</a>
+      </div>
+
+      <% if (!courses.length) { %>
+        <div class="empty">No courses yet — add the first one.</div>
+      <% } else { %>
+        <table class="data">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Level</th>
+              <th>Owner</th>
+              <th>Price</th>
+              <th>Duration</th>
+              <th>Lessons</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% courses.forEach(function(course) { %>
+              <tr>
+                <td><a href="/courses/<%= course._id %>"><%= course.courseName %></a></td>
+                <td><%= course.category %></td>
+                <td><span class="badge level-<%= course.level %>"><%= course.level %></span></td>
+                <td><%= course.instructor ? course.instructor.firstName + " " + course.instructor.lastName : "Admin" %></td>
+                <td>$<%= course.price %></td>
+                <td><%= course.duration %>h</td>
+                <td><%= course.lessonsNumber %></td>
+                <td class="actions">
+                  <a class="btn btn-ghost btn-sm" href="/admin/courses/<%= course._id %>/edit">Edit</a>
+                  <a class="btn btn-ghost btn-sm" href="/admin/courses/<%= course._id %>/lessons">Lessons</a>
+                  <form action="/admin/courses/<%= course._id %>/delete" method="POST" onsubmit="return confirm('Delete this course?');">
+                    <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </main>
+  </div>
+
+  <%- include("../partials/footer") %>
+</body>
+</html>
